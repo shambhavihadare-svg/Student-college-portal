@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student College Portal</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f6fb;
+    color:#222;
+}
+
+/* LOGIN */
+#loginPage{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#4e73df,#7b2ff7);
+}
+
+.login-box{
+    width:380px;
+    background:white;
+    padding:35px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+    text-align:center;
+}
+
+.login-box h1{
+    color:#4e73df;
+    margin-bottom:10px;
+}
+
+.login-box p{
+    color:#777;
+    margin-bottom:25px;
+}
+
+.login-box input{
+    width:100%;
+    padding:13px;
+    margin:10px 0;
+    border:1px solid #ddd;
+    border-radius:8px;
+    outline:none;
+}
+
+.login-box button{
+    width:100%;
+    padding:13px;
+    margin-top:15px;
+    border:none;
+    border-radius:8px;
+    background:#4e73df;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+.login-box button:hover{
+    background:#365dcc;
+}
+
+.demo{
+    margin-top:15px;
+    font-size:13px;
+    color:#777;
+}
+
+/* DASHBOARD */
+#dashboard{
+    display:none;
+}
+
+.sidebar{
+    width:250px;
+    height:100vh;
+    position:fixed;
+    left:0;
+    top:0;
+    background:#202a44;
+    color:white;
+    padding:20px;
+    overflow-y:auto;
+}
+
+.logo{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.logo h2{
+    color:#fff;
+}
+
+.logo span{
+    color:#65d6ff;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar li{
+    margin:7px 0;
+}
+
+.sidebar button{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:transparent;
+    color:white;
+    text-align:left;
+    border-radius:7px;
+    cursor:pointer;
+    font-size:14px;
+}
+
+.sidebar button:hover{
+    background:#34456d;
+}
+
+.main{
+    margin-left:250px;
+    padding:25px;
+}
+
+.topbar{
+    background:white;
+    padding:18px 22px;
+    border-radius:12px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+    box-shadow:0 2px 8px rgba(0,0,0,.06);
+}
+
+.topbar h2{
+    color:#333;
+}
+
+.logout{
+    background:#e74a3b;
+    color:white;
+    border:none;
+    padding:10px 18px;
+    border-radius:7px;
+    cursor:pointer;
+}
+
+/* SECTIONS */
+.section{
+    display:none;
+}
+
+.section.active{
+    display:block;
+}
+
+.section-title{
+    margin-bottom:20px;
+}
+
+.section-title h2{
+    color:#333;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+    gap:18px;
+    margin-bottom:25px;
+}
+
+.card{
+    background:white;
+    padding:22px;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,.06);
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#777;
+}
+
+.stat{
+    font-size:30px;
+    font-weight:bold;
+    color:#4e73df;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,.05);
+}
+
+th,td{
+    padding:13px;
+    border-bottom:1px solid #eee;
+    text-align:left;
+}
+
+th{
+    background:#4e73df;
+    color:white;
+}
+
+tr:hover{
+    background:#f7f9ff;
+}
+
+.event-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.event{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,.07);
+}
+
+.event h3{
+    color:#4e73df;
+    margin-bottom:10px;
+}
+
+.badge{
+    display:inline-block;
+    padding:5px 10px;
+    border-radius:15px;
+    background:#e8f0ff;
+    color:#4e73df;
+    font-size:12px;
+}
+
+.material{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px;
+    margin:10px 0;
+    background:white;
+    border-radius:10px;
+}
+
+.material button{
+    padding:8px 14px;
+    border:none;
+    background:#4e73df;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.feedback-box{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+}
+
+.feedback-box textarea{
+    width:100%;
+    min-height:130px;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    margin:15px 0;
+    resize:none;
+}
+
+.feedback-box button{
+    padding:12px 25px;
+    border:none;
+    background:#4e73df;
+    color:white;
+    border-radius:7px;
+    cursor:pointer;
+}
+
+/* MOBILE */
+@media(max-width:800px){
+
+    .sidebar{
+        width:100%;
+        height:auto;
+        position:relative;
+    }
+
+    .sidebar ul{
+        display:grid;
+        grid-template-columns:repeat(2,1fr);
+        gap:5px;
+    }
+
+    .main{
+        margin-left:0;
+        padding:15px;
+    }
+
+    .topbar{
+        flex-direction:column;
+        gap:12px;
+        align-items:flex-start;
+    }
+
+    table{
+        font-size:12px;
+    }
+
+    th,td{
+        padding:8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= LOGIN ================= -->
+
+<div id="loginPage">
+
+    <div class="login-box">
+
+        <h1>🎓 Student Portal</h1>
+        <p>College Management System</p>
+
+        <input type="text" id="username"
+               placeholder="Enter Student ID">
+
+        <input type="password" id="password"
+               placeholder="Enter Password">
+
+        <button onclick="login()">Login</button>
+
+        <div class="demo">
+            Demo ID: <b>STU001</b><br>
+            Password: <b>12345</b>
+            Demo ID: <b>SRH001</b><br>
+            Password: <b>78234</b>
+            Demo ID: <b>YRH001</b><br>
+            Password: <b>83297</b>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= DASHBOARD ================= -->
+
+<div id="dashboard">
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        <h2>🎓 Student<span>Portal</span></h2>
+    </div>
+
+    <ul>
+
+        <li>
+            <button onclick="showSection('home')">
+                🏠 Dashboard
+            </button>
+        </li>
+
+        <li>
+            <button onclick="showSection('profile')">
+                👤 My Profile
+            </button>
+        </li>
+
+        <li>
+            <button onclick="showSection('assignments')">
+                📝 Assignments
+            </button>
+        </li>
+
+        <li>
+            <button onclick="showSection('timetable')">
+                📅 Timetable
+            </button>
+        </li>
+
+        <li>
+            <button onclick="showSection('semester')">
+                📚 Semester Timetable
+            </button>
+        </li>
+
+        <li>
+            <button onclick="showSection('result')">
+                🧾 Result
+            </button>
+        </li>
+
+        <li>
+            <button onclick="showSection('exam')">
+                📝 Exam Timetable
+            </button>
+        </li>
+
+        <li>
+            <button onclick="showSection('events')">
+                🎉 College Events
+            </button>
+        </li>
+
+        <li>
+            <button onclick="showSection('schedule')">
+                🏫 College Schedule
+            </button>
+        </li>
+
+        <li>
+            <button onclick="showSection('study')">
+                📖 Study Material
+            </button>
+        </li>
+
+        <li>
+            <button onclick="showSection('campus')">
+                🏢 Campus
+            </button>
+        </li>
+
+        <li>
+            <button onclick="showSection('parent')">
+                👨‍👩‍👧 Parent Meeting
+            </button>
+        </li>
+
+        <li>
+            <button onclick="showSection('feedback')">
+                💬 Feedback
+            </button>
+        </li>
+
+    </ul>
+
+</div>
+
+
+<!-- MAIN -->
+
+<div class="main">
+
+    <div class="topbar">
+
+        <div>
+            <h2>Welcome, Shambhavi 👋</h2>
+            <p>Student College Portal</p>
+        </div>
+
+        <button class="logout" onclick="logout()">
+            Logout
+        </button>
+
+    </div>
+
+
+<!-- ================= HOME ================= -->
+
+<section id="home" class="section active">
+
+    <div class="section-title">
+        <h2>Dashboard</h2>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Assignments</h3>
+            <div class="stat">5</div>
+            <p>Pending assignments</p>
+        </div>
+
+        <div class="card">
+            <h3>Attendance</h3>
+            <div class="stat">85%</div>
+            <p>Current attendance</p>
+        </div>
+
+        <div class="card">
+            <h3>Events</h3>
+            <div class="stat">3</div>
+            <p>Upcoming events</p>
+        </div>
+
+        <div class="card">
+            <h3>Study Material</h3>
+            <div class="stat">12</div>
+            <p>Available materials</p>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h3>📢 Important Notice</h3>
+
+        <p style="margin-top:10px;">
+            Semester examination timetable will be updated soon.
+        </p>
+
+        <br>
+
+        <p>
+            Students should check the portal regularly for college
+            announcements and events.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PROFILE ================= -->
+
+<section id="profile" class="section">
+
+    <div class="section-title">
+        <h2>👤 Student Profile</h2>
+    </div>
+
+    <div class="card">
+
+        <h3>Student Information</h3>
+
+        <br>
+
+        <p><b>Name:</b> Shambhavi Rameshwar Hadare</p>
+        <p><b>Student ID:</b> STU001</p>
+        <p><b>Course:</b> Computer Engineering</p>
+        <p><b>Year:</b> Third Year</p>
+        <p><b>Semester:</b> VI</p>
+        <p><b>Email:</b> student@example.com</p>
+        <p><b>Phone:</b> 9876543210</p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ASSIGNMENTS ================= -->
+
+<section id="assignments" class="section">
+
+    <div class="section-title">
+        <h2>📝 Assignments</h2>
+    </div>
+
+    <table>
+
+        <tr>
+            <th>Subject</th>
+            <th>Assignment</th>
+            <th>Due Date</th>
+            <th>Status</th>
+        </tr>
+
+        <tr>
+            <td>Python</td>
+            <td>OOP Concepts</td>
+            <td>25 Aug 2026</td>
+            <td><span class="badge">Pending</span></td>
+        </tr>
+
+        <tr>
+            <td>DBMS</td>
+            <td>SQL Queries</td>
+            <td>27 Aug 2026</td>
+            <td><span class="badge">Pending</span></td>
+        </tr>
+
+        <tr>
+            <td>Web Development</td>
+            <td>React Project</td>
+            <td>30 Aug 2026</td>
+            <td><span class="badge">Submitted</span></td>
+        </tr>
+
+        <tr>
+            <td>AI</td>
+            <td>Machine Learning Basics</td>
+            <td>02 Sep 2026</td>
+            <td><span class="badge">Pending</span></td>
+        </tr>
+
+    </table>
+
+</section>
+
+
+<!-- ================= DAILY TIMETABLE ================= -->
+
+<section id="timetable" class="section">
+
+    <div class="section-title">
+        <h2>📅 Monday to Saturday Timetable</h2>
+    </div>
+
+    <table>
+
+        <tr>
+            <th>Day</th>
+            <th>9:00-10:00</th>
+            <th>10:00-11:00</th>
+            <th>11:00-12:00</th>
+            <th>12:00-1:00</th>
+            <th>2:00-3:00</th>
+            <th>3:00-4:00</th>
+        </tr>
+
+        <tr>
+            <td>Monday</td>
+            <td>Python</td>
+            <td>DBMS</td>
+            <td>Math</td>
+            <td>Break</td>
+            <td>Web Dev</td>
+            <td>Lab</td>
+        </tr>
+
+        <tr>
+            <td>Tuesday</td>
+            <td>AI</td>
+            <td>Python</td>
+            <td>DBMS</td>
+            <td>Break</td>
+            <td>Lab</td>
+            <td>Web Dev</td>
+        </tr>
+
+        <tr>
+            <td>Wednesday</td>
+            <td>Math</td>
+            <td>AI</td>
+            <td>Python</td>
+            <td>Break</td>
+            <td>DBMS</td>
+            <td>Lab</td>
+        </tr>
+
+        <tr>
+            <td>Thursday</td>
+            <td>DBMS</td>
+            <td>Web Dev</td>
+            <td>AI</td>
+            <td>Break</td>
+            <td>Python</td>
+            <td>Lab</td>
+        </tr>
+
+        <tr>
+            <td>Friday</td>
+            <td>Web Dev</td>
+            <td>Math</td>
+            <td>Python</td>
+            <td>Break</td>
+            <td>AI</td>
+            <td>DBMS</td>
+        </tr>
+
+        <tr>
+            <td>Saturday</td>
+            <td>Python</td>
+            <td>DBMS</td>
+            <td>Lab</td>
+            <td>Break</td>
+            <td>Holiday</td>
+            <td>Holiday</td>
+        </tr>
+
+    </table>
+
+    <br>
+
+    <div class="card">
+        <h3>📌 Saturday Schedule</h3>
+        <p>Saturday is a Half Day.</p>
+        <p>College timing: 9:00 AM – 1:00 PM</p>
+    </div>
+
+</section>
+
+
+<!-- ================= SEMESTER ================= -->
+
+<section id="semester" class="section">
+
+    <div class="section-title">
+        <h2>📚 Semester-wise Timetable</h2>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Semester I</h3>
+            <p>Basic Mathematics</p>
+            <p>Physics</p>
+            <p>Programming</p>
+        </div>
+
+        <div class="card">
+            <h3>Semester II</h3>
+            <p>Data Structures</p>
+            <p>Digital Electronics</p>
+            <p>Java Programming</p>
+        </div>
+
+        <div class="card">
+            <h3>Semester III</h3>
+            <p>DBMS</p>
+            <p>Operating System</p>
+            <p>Computer Networks</p>
+        </div>
+
+        <div class="card">
+            <h3>Semester IV</h3>
+            <p>Web Development</p>
+            <p>Software Engineering</p>
+            <p>AI Basics</p>
+        </div>
+
+        <div class="card">
+            <h3>Semester V</h3>
+            <p>Machine Learning</p>
+            <p>Cloud Computing</p>
+            <p>Cyber Security</p>
+        </div>
+
+        <div class="card">
+            <h3>Semester VI</h3>
+            <p>Advanced Python</p>
+            <p>Full Stack Development</p>
+            <p>Major Project</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= RESULT ================= -->
+
+<section id="result" class="section">
+
+    <div class="section-title">
+        <h2>🧾 Semester Result</h2>
+    </div>
+
+    <table>
+
+        <tr>
+            <th>Subject</th>
+            <th>Marks</th>
+            <th>Grade</th>
+            <th>Status</th>
+        </tr>
+
+        <tr>
+            <td>Python</td>
+            <td>82</td>
+            <td>A</td>
+            <td>Pass</td>
+        </tr>
+
+        <tr>
+            <td>DBMS</td>
+            <td>78</td>
+            <td>A</td>
+            <td>Pass</td>
+        </tr>
+
+        <tr>
+            <td>Web Development</td>
+            <td>88</td>
+            <td>A+</td>
+            <td>Pass</td>
+        </tr>
+
+        <tr>
+            <td>AI</td>
+            <td>81</td>
+            <td>A</td>
+            <td>Pass</td>
+        </tr>
+
+    </table>
+
+    <br>
+
+    <div class="card">
+        <h3>CGPA: 8.5</h3>
+    </div>
+
+</section>
+
+
+<!-- ================= EXAM TIMETABLE ================= -->
+
+<section id="exam" class="section">
+
+    <div class="section-title">
+        <h2>📝 Examination Timetable</h2>
+    </div>
+
+    <table>
+
+        <tr>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Subject</th>
+        </tr>
+
+        <tr>
+            <td>10 Sep 2026</td>
+            <td>10:00 AM - 1:00 PM</td>
+            <td>Python</td>
+        </tr>
+
+        <tr>
+            <td>12 Sep 2026</td>
+            <td>10:00 AM - 1:00 PM</td>
+            <td>DBMS</td>
+        </tr>
+
+        <tr>
+            <td>15 Sep 2026</td>
+            <td>10:00 AM - 1:00 PM</td>
+            <td>Web Development</td>
+        </tr>
+
+        <tr>
+            <td>17 Sep 2026</td>
+            <td>10:00 AM - 1:00 PM</td>
+            <td>Artificial Intelligence</td>
+        </tr>
+
+    </table>
+
+</section>
+
+
+<!-- ================= EVENTS ================= -->
+
+<section id="events" class="section">
+
+    <div class="section-title">
+        <h2>🎉 College Events</h2>
+    </div>
+
+    <div class="event-grid">
+
+        <div class="event">
+            <span class="badge">25 Aug 2026</span>
+            <h3>🎤 Technical Seminar</h3>
+            <p>AI and Future Technology Seminar</p>
+            <br>
+            <p><b>Venue:</b> Seminar Hall</p>
+        </div>
+
+        <div class="event">
+            <span class="badge">30 Aug 2026</span>
+            <h3>💻 Hackathon</h3>
+            <p>24 Hour College Coding Hackathon</p>
+            <br>
+            <p><b>Venue:</b> Computer Lab</p>
+        </div>
+
+        <div class="event">
+            <span class="badge">05 Sep 2026</span>
+            <h3>🎭 Cultural Event</h3>
+            <p>Annual Cultural Festival</p>
+            <br>
+            <p><b>Venue:</b> College Ground</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= COLLEGE SCHEDULE ================= -->
+
+<section id="schedule" class="section">
+
+    <div class="section-title">
+        <h2>🏫 College Schedule</h2>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Monday - Friday</h3>
+            <p>9:00 AM - 4:00 PM</p>
+            <br>
+            <p>Regular lectures and practicals</p>
+        </div>
+
+        <div class="card">
+            <h3>Saturday</h3>
+            <p>9:00 AM - 1:00 PM</p>
+            <br>
+            <p>Half Day Schedule</p>
+        </div>
+
+        <div class="card">
+            <h3>Lunch Break</h3>
+            <p>1:00 PM - 2:00 PM</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= STUDY MATERIAL ================= -->
+
+<section id="study" class="section">
+
+    <div class="section-title">
+        <h2>📖 Study Material</h2>
+    </div>
+
+    <div class="material">
+        <div>
+            <b>Python Programming Notes</b>
+            <p>Complete Python basics and OOP</p>
+        </div>
+
+        <button onclick="downloadMaterial('Python Notes')">
+            View
+        </button>
+    </div>
+
+    <div class="material">
+        <div>
+            <b>DBMS Notes</b>
+            <p>SQL, Database and Normalization</p>
+        </div>
+
+        <button onclick="downloadMaterial('DBMS Notes')">
+            View
+        </button>
+    </div>
+
+    <div class="material">
+        <div>
+            <b>Web Development Notes</b>
+            <p>HTML, CSS, JavaScript</p>
+        </div>
+
+        <button onclick="downloadMaterial('Web Development Notes')">
+            View
+        </button>
+    </div>
+
+    <div class="material">
+        <div>
+            <b>Artificial Intelligence</b>
+            <p>AI and Machine Learning Basics</p>
+        </div>
+
+        <button onclick="downloadMaterial('AI Notes')">
+            View
+        </button>
+    </div>
+
+</section>
+
+
+<!-- ================= CAMPUS ================= -->
+
+<section id="campus" class="section">
+
+    <div class="section-title">
+        <h2>🏢 Campus Information</h2>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>📚 Library</h3>
+            <p>Digital and physical library facilities.</p>
+        </div>
+
+        <div class="card">
+            <h3>💻 Computer Lab</h3>
+            <p>Modern computer labs with internet access.</p>
+        </div>
+
+        <div class="card">
+            <h3>🏀 Sports</h3>
+            <p>Indoor and outdoor sports facilities.</p>
+        </div>
+
+        <div class="card">
+            <h3>🍴 Cafeteria</h3>
+            <p>College cafeteria facility for students.</p>
+        </div>
+
+        <div class="card">
+            <h3>🚌 Transport</h3>
+            <p>College transportation facility.</p>
+        </div>
+
+        <div class="card">
+            <h3>🏥 Medical</h3>
+            <p>Basic medical support available on campus.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PARENT MEETING ================= -->
+
+<section id="parent" class="section">
+
+    <div class="section-title">
+        <h2>👨‍👩‍👧 Parent Meeting</h2>
+    </div>
+
+    <div class="card">
+
+        <h3>Upcoming Parent Meeting</h3>
+
+        <br>
+
+        <p><b>Date:</b> 12 September 2026</p>
+
+        <p><b>Time:</b> 10:00 AM - 1:00 PM</p>
+
+        <p><b>Venue:</b> College Seminar Hall</p>
+
+        <br>
+
+        <p>
+            Parents can discuss student attendance,
+            academic performance and overall progress.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FEEDBACK ================= -->
+
+<section id="feedback" class="section">
+
+    <div class="section-title">
+        <h2>💬 Student Feedback</h2>
+    </div>
+
+    <div class="feedback-box">
+
+        <h3>Give Your Feedback</h3>
+
+        <textarea id="feedbackText"
+                  placeholder="Write your feedback here..."></textarea>
+
+        <button onclick="submitFeedback()">
+            Submit Feedback
+        </button>
+
+    </div>
+
+</section>
+
+
+</div>
+</div>
+
+
+<script>
+
+/* ================= LOGIN ================= */
+
+function login(){
+
+    let username =
+        document.getElementById("username").value;
+
+    let password =
+        document.getElementById("password").value;
+
+    if(username === "STU001" && password === "12345"){
+
+        document.getElementById("loginPage").style.display="none";
+
+        document.getElementById("dashboard").style.display="block";
+
+    }
+
+    else{
+
+        alert("Invalid Student ID or Password!");
+
+    }
+
+}
+
+
+/* ================= LOGOUT ================= */
+
+function logout(){
+
+    document.getElementById("dashboard").style.display="none";
+
+    document.getElementById("loginPage").style.display="flex";
+
+    document.getElementById("username").value="";
+
+    document.getElementById("password").value="";
+
+}
+
+
+/* ================= SECTION NAVIGATION ================= */
+
+function showSection(sectionId){
+
+    let sections =
+        document.querySelectorAll(".section");
+
+    sections.forEach(function(section){
+
+        section.classList.remove("active");
+
+    });
+
+    document.getElementById(sectionId)
+        .classList.add("active");
+
+    window.scrollTo(0,0);
+
+}
+
+
+/* ================= FEEDBACK ================= */
+
+function submitFeedback(){
+
+    let feedback =
+        document.getElementById("feedbackText").value;
+
+    if(feedback.trim() === ""){
+
+        alert("Please enter your feedback.");
+
+        return;
+
+    }
+
+    alert("Thank you! Your feedback has been submitted.");
+
+    document.getElementById("feedbackText").value="";
+
+}
+
+
+/* ================= STUDY MATERIAL ================= */
+
+function downloadMaterial(name){
+
+    alert(name + " will be available soon.");
+
+}
+
+</script>
+
+</body>
+</html>
